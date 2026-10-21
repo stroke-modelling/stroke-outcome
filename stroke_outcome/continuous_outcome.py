@@ -775,20 +775,20 @@ class Continuous_outcome:
             )                                                       # x floats
 
         # Calculate the overall changes.
-        # Use nanmean here because invalid patient data is set to NaN,
+        # Use nanmean here because invalid patient data is set to nan,
         # e.g. patients who have nLVO when we're calculating
         # results for patients with LVOs.
         results['valid_patients_mean_mrs_shift'] = (
             np.nanmean(results['each_patient_mrs_shift'])            # 1 float
             if len(np.where(~np.isnan(
                 results['each_patient_mrs_shift']))[0]) > 0
-            else np.NaN
+            else np.nan
             )
         results['valid_patients_mean_utility_shift'] = (
             np.nanmean(results['each_patient_utility_shift'])        # 1 float
             if len(np.where(~np.isnan(
                 results['each_patient_utility_shift']))[0]) > 0
-            else np.NaN
+            else np.nan
             )
 
         return results
@@ -848,7 +848,7 @@ class Continuous_outcome:
 
         # When patients receive both IVT and MT, pick out which had the
         # bigger effect.
-        # np.where() returns False where one of the values is NaN,
+        # np.where() returns False where one of the values is nan,
         # so this comparison only returns True where both values are valid.
         # When both treatments give the same shift in mRS,
         # arbitrarily prioritise the MT data over IVT.
@@ -878,27 +878,27 @@ class Continuous_outcome:
         each_patient_mrs_dist_post_stroke = np.full(
             dict_results_by_category[
                 labels[0] + '_each_patient_mrs_dist_post_stroke'].shape,
-            np.NaN
+            np.nan
             )
         each_patient_mrs_post_stroke = np.full(
             dict_results_by_category[
                 labels[0] + '_each_patient_mrs_post_stroke'].shape,
-            np.NaN
+            np.nan
             )
         each_patient_mrs_shift = np.full(
             dict_results_by_category[
                 labels[0] + '_each_patient_mrs_shift'].shape,
-            np.NaN
+            np.nan
             )
         each_patient_utility_post_stroke = np.full(
             dict_results_by_category[
                 labels[0] + '_each_patient_utility_post_stroke'].shape,
-            np.NaN
+            np.nan
             )
         each_patient_utility_shift = np.full(
             dict_results_by_category[
                 labels[0] + '_each_patient_utility_shift'].shape,
-            np.NaN
+            np.nan
             )
 
         for i, label in enumerate(labels):

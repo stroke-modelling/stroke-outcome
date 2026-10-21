@@ -549,7 +549,7 @@ def _calculate_probs_at_treatment_time(
         - treated at input time
         - treated after time of no effect
         - not treated
-        - not applicable (all values set to NaN)
+        - not applicable (all values set to nan)
 
     Example:
     Key:   mRS  ■ 0   ▥ 1   □ 2   ▤ 3   ▦ 4   ▣ 5   ▧ 6
@@ -624,7 +624,7 @@ def _calculate_probs_at_treatment_time(
     # Overwrite these results for patients who do not fall into
     # this category, for example who do not have the occlusion
     # type in question.
-    treated_probs[mask_valid == 0, :] = np.NaN
+    treated_probs[mask_valid == 0, :] = np.nan
 
     return treated_probs
 
@@ -700,7 +700,7 @@ def calculate_mrs_dist_at_treatment_time(
 
     if final_value_is_mrs6 is True:
         # Manually set all of the probabilities for mRS<=6 to be 1
-        # as the logodds calculation returns NaN.
+        # as the logodds calculation returns nan.
         if len(treated_probs.shape) == 1:
             treated_probs[-1] = 1.0
         else:
@@ -811,11 +811,11 @@ def _make_stats_dict(trial: dict, stroke_type_code: int):
         prop_no_treatment_of_stroke_type = (
             n_no_treatment / n_stroke_type)
     else:
-        prop_ivt_of_stroke_type = np.NaN
-        prop_mt_of_stroke_type = np.NaN
-        prop_ivt_no_effect_of_stroke_type = np.NaN
-        prop_mt_no_effect_of_stroke_type = np.NaN
-        prop_no_treatment_of_stroke_type = np.NaN
+        prop_ivt_of_stroke_type = np.nan
+        prop_mt_of_stroke_type = np.nan
+        prop_ivt_no_effect_of_stroke_type = np.nan
+        prop_mt_no_effect_of_stroke_type = np.nan
+        prop_no_treatment_of_stroke_type = np.nan
 
     if n_total != 0:
         prop_stroke_type = n_stroke_type / n_total
@@ -825,12 +825,12 @@ def _make_stats_dict(trial: dict, stroke_type_code: int):
         prop_mt_no_effect_of_total = n_mt_no_effect / n_total
         prop_no_treatment_of_total = n_no_treatment / n_total
     else:
-        prop_stroke_type = np.NaN
-        prop_ivt_of_total = np.NaN
-        prop_mt_of_total = np.NaN
-        prop_ivt_no_effect_of_total = np.NaN
-        prop_mt_no_effect_of_total = np.NaN
-        prop_no_treatment_of_total = np.NaN
+        prop_stroke_type = np.nan
+        prop_ivt_of_total = np.nan
+        prop_mt_of_total = np.nan
+        prop_ivt_no_effect_of_total = np.nan
+        prop_mt_no_effect_of_total = np.nan
+        prop_no_treatment_of_total = np.nan
 
     # Add all of this to the dictionary "sd":
     sd = dict()

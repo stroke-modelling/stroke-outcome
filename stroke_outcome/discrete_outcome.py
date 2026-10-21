@@ -760,7 +760,7 @@ class Discrete_outcome:
         fixed_prob_scores   - np.array. One fixed probability per patient.
         """
         # Initially set all fixed probability to Not A Number.
-        fixed_prob_scores = np.full(mrs_scores.size, np.NaN)
+        fixed_prob_scores = np.full(mrs_scores.size, np.nan)
         for mRS in range(7):
             # Which patients have this mRS score?
             inds_here = np.where(mrs_scores == mRS)[0]
@@ -892,7 +892,7 @@ class Discrete_outcome:
         - proportion_of_valid_patients_who_improved
         - proportion_of_treated_patients_who_improved
         """
-        # Pick out which patients are valid (i.e. no NaN):
+        # Pick out which patients are valid (i.e. no nan):
         inds_valid = np.where(~np.isnan(post_stroke_probs[:, 0]))[0]
         inds_invalid = np.where(np.isnan(post_stroke_probs[:, 0]))[0]
         # Pick out which patients were treated:
@@ -916,15 +916,15 @@ class Discrete_outcome:
         results['each_patient_mrs_not_treated'] = (                 # x floats
             self.find_mrs_score_from_fixed_prob(
                 fixed_prob_each_patient, not_treated_probs))
-        # Reset invalid patient values to NaN:
-        results['each_patient_mrs_not_treated'][inds_invalid] = np.NaN
+        # Reset invalid patient values to nan:
+        results['each_patient_mrs_not_treated'][inds_invalid] = np.nan
         # Loop over each patient to get a different set of post-stroke
         # mRS bins in each case.
         each_patient_mrs_post_stroke = []
         for i, fixed_prob in enumerate(fixed_prob_each_patient):
             mRS_dist = post_stroke_probs[i, :]
             if np.any(np.isnan(mRS_dist)):
-                mRS_here = np.NaN
+                mRS_here = np.nan
             else:
                 mRS_here = self.find_mrs_score_from_fixed_prob(
                     fixed_prob, mRS_dist)
@@ -933,18 +933,18 @@ class Discrete_outcome:
             np.array(each_patient_mrs_post_stroke))                 # x floats
 
         # Convert to utility.
-        # Leave the invalid patients as np.NaN and update the values
+        # Leave the invalid patients as np.nan and update the values
         # of the valid patients.
         # Use the mRS scores to index the utility array.
         each_patient_utility_not_treated = np.full(
-            results['each_patient_mrs_not_treated'].shape, np.NaN)
+            results['each_patient_mrs_not_treated'].shape, np.nan)
         each_patient_utility_not_treated[inds_valid] = self.utility_weights[
             results['each_patient_mrs_not_treated'][inds_valid].astype(int)]
         results['each_patient_utility_not_treated'] = (
             each_patient_utility_not_treated)                       # x floats
 
         each_patient_utility_post_stroke = np.full(
-            results['each_patient_mrs_post_stroke'].shape, np.NaN)
+            results['each_patient_mrs_post_stroke'].shape, np.nan)
         each_patient_utility_post_stroke[inds_valid] = self.utility_weights[
             results['each_patient_mrs_post_stroke'][inds_valid].astype(int)]
         results['each_patient_utility_post_stroke'] = (
@@ -976,7 +976,7 @@ class Discrete_outcome:
         # + all treated patients who improved in mRS
         # calculate the mean mRS and utility, and mean shifts
         # from the no-treatment values.
-        # Not expecting any NaN in these valid patients' data.
+        # Not expecting any nan in these valid patients' data.
 
         # Valid patients:
         results['valid_patients_mean_mrs_post_stroke'] = (           # 1 float
@@ -1029,11 +1029,11 @@ class Discrete_outcome:
         # Find proportion of improved patients:
         results['proportion_of_valid_patients_who_improved'] = (     # 1 float
             len(inds_improved) / len(inds_valid) if len(inds_valid) > 0
-            else np.NaN
+            else np.nan
         )
         results['proportion_of_treated_patients_who_improved'] = (   # 1 float
             len(inds_improved) / len(inds_treated) if len(inds_treated) > 0
-            else np.NaN
+            else np.nan
         )
 
         return results
@@ -1096,7 +1096,7 @@ class Discrete_outcome:
 
         # When patients receive both IVT and MT, pick out which had the
         # bigger effect.
-        # np.where() returns False where one of the values is NaN,
+        # np.where() returns False where one of the values is nan,
         # so this comparison only returns True where both values are valid.
         # When both treatments give the same shift in mRS,
         # arbitrarily prioritise the MT data over IVT.
@@ -1126,37 +1126,37 @@ class Discrete_outcome:
         each_patient_mrs_dist_post_stroke = np.full(
             dict_results_by_category[
                 labels[0] + '_each_patient_mrs_dist_post_stroke'].shape,
-            np.NaN
+            np.nan
             )
         each_patient_mrs_post_stroke = np.full(
             dict_results_by_category[
                 labels[0] + '_each_patient_mrs_post_stroke'].shape,
-            np.NaN
+            np.nan
             )
         each_patient_mrs_not_treated = np.full(
             dict_results_by_category[
                 labels[0] + '_each_patient_mrs_not_treated'].shape,
-            np.NaN
+            np.nan
             )
         each_patient_mrs_shift = np.full(
             dict_results_by_category[
                 labels[0] + '_each_patient_mrs_shift'].shape,
-            np.NaN
+            np.nan
             )
         each_patient_utility_post_stroke = np.full(
             dict_results_by_category[
                 labels[0] + '_each_patient_utility_post_stroke'].shape,
-            np.NaN
+            np.nan
             )
         each_patient_utility_not_treated = np.full(
             dict_results_by_category[
                 labels[0] + '_each_patient_utility_not_treated'].shape,
-            np.NaN
+            np.nan
             )
         each_patient_utility_shift = np.full(
             dict_results_by_category[
                 labels[0] + '_each_patient_utility_shift'].shape,
-            np.NaN
+            np.nan
             )
 
         for i, label in enumerate(labels):

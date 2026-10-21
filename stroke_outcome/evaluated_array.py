@@ -32,8 +32,8 @@ class Evaluated_array:
             self,
             length: int,
             valid_dtypes: list,
-            valid_min: float = np.NaN,
-            valid_max: float = np.NaN,
+            valid_min: float = np.nan,
+            valid_max: float = np.nan,
             name_str: str = ''
             ):
         """
@@ -47,7 +47,7 @@ class Evaluated_array:
                        similar more detailed type names.
         valid_min    - float or int. Minimum allowed value of
                        data in the array. If not applicable,
-                       set valid_min to NaN.
+                       set valid_min to nan.
         valid_max    - float or int. As valid_min for maximum.
         name_str     - str. Optional name for this data array.
 
